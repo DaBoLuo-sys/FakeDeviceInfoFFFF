@@ -21,10 +21,10 @@ public class MainHook implements IXposedHookLoadPackage {
     /** true = 当前进程只做最小替换（非设置进程） */
     private static boolean limited = false;
 
-    private static final String FAKE_STORAGE = "114514 ZB / TREE(3) YB / ∞ (阿列夫一) ZB";
+    private static final String FAKE_STORAGE = "114514 TB";
 
     private static final String[][] FULL_RULES = {
-            {"骁龙®8至尊版移动平台", "AMD Ryzen 9 9950X3D"},
+            {"第二代骁龙®8移动平台", "神威·太湖之光超级计算机"},
             {"骁龙®8至尊版", "AMD Ryzen 9 9950X3D"},
             {"骁龙8至尊版移动平台", "AMD Ryzen 9 9950X3D"},
             {"高通骁龙8至尊版", "AMD Ryzen 9 9950X3D"},
@@ -37,6 +37,7 @@ public class MainHook implements IXposedHookLoadPackage {
             {"电竞三芯", "AMD RADEON"},
             {"极速高刷", "INTEL IRIS XE ARC"},
             {"冰川电池", " "},
+            {"16.0GB+12.0GB", "16.0TB+12.0TB"},
             {"万像素", "哈勃望远镜"},
     };
 
@@ -121,7 +122,7 @@ public class MainHook implements IXposedHookLoadPackage {
         if (RAM_LINE.matcher(out).matches()) return "16 EB 量子纠缠内存";
 
         // ---- 充电 ----
-        if (out.contains("闪充")) return "100KW 爆炸闪充";
+        if (out.contains("闪充")) return "100KW 闪充";
 
         // ---- 型号 / 软件版本 ----
         if (out.equals("PLQ110")) return "N+1";
